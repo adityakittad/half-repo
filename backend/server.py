@@ -406,6 +406,14 @@ async def upload_logo(
         logger.error(f"Error uploading logo: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Failed to upload logo: {str(e)}")
 
+@app.get("/")
+async def root():
+    return {"message": "Rexora Media API is running", "status": "ok"}
+
+@app.get("/health")
+async def health():
+    return {"status": "healthy"}
+
 app.include_router(api_router)
 
 @app.on_event("shutdown")
